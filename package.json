@@ -1,0 +1,18 @@
+{
+  "name": "natigtak-search-demo",
+  "version": "1.0.0",
+  "description": "Demo: fast seating-number / name results search",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "convert": "node convert_to_json.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^4.22.2"
+  },
+  "devDependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+
+# شيل السطر ده لو عايز تنشر بالبيانات الكاملة (results_index.json) مع الموقع
+data/results_index.json

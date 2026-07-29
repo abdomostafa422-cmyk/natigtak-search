@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دور على نتيجتك — ديمو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1420;
+    --panel:#161D2C;
+    --panel-2:#1D2637;
+    --line:#2A3448;
+    --gold:#C9A15C;
+    --gold-soft:#8A733E;
+    --text:#EDEBE3;
+    --muted:#8B93A7;
+    --pass:#4C9A6A;
+    --pass-bg:#16241C;
+    --second:#D9A441;
+    --second-bg:#26200F;
+    --fail:#D2665F;
+    --fail-bg:#2A1817;
+    --absent:#7A8296;
+    --absent-bg:#1C2130;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #1A2338 0%, var(--ink) 55%),
+      var(--ink);
+    color:var(--text);
+    font-family:'Tajawal', sans-serif;
+    min-height:100vh;
+    padding:0 20px 60px;
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  header{
+    padding:44px 0 28px;
+    text-align:center;
+  }
+  .kicker{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--gold);
+    text-transform:uppercase;
+    border:1px solid var(--gold-soft);
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    font-size:32px;
+    line-height:1.35;
+    margin:0 0 10px;
+  }
+  h1 span{color:var(--gold)}
+  .sub{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.9;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .sub b{color:var(--text)}
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:5px;
+    margin:28px 0 16px;
+  }
+  .tab{
+    flex:1;
+    text-align:center;
+    padding:10px 0;
+    border-radius:10px;
+    font-family:'Cairo',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--muted);
+    cursor:pointer;
+    transition:.15s;
+    user-select:none;
+  }
+  .tab.active{background:var(--gold);color:#20180A}
+
+  .search-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:22px;
+  }
+  .search-row{display:flex;gap:10px}
+  input[type=text]{
+    flex:1;
+    background:var(--panel-2);
+    border:1.5px solid var(--line);
+    color:var(--text);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:18px;
+    font-family:'JetBrains Mono', monospace;
+    outline:none;
+    transition:.15s;
+  }
+  input[type=text]:focus{border-color:var(--gold)}
+  input#nameInput{font-family:'Tajawal',sans-serif;font-size:16px}
+  button#searchBtn{
+    background:var(--gold);
+    color:#20180A;
+    border:none;
+    border-radius:12px;
+    padding:0 22px;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:15px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  button#searchBtn:hover{filter:brightness(1.08)}
+  button#searchBtn:active{transform:scale(.97)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    border:1px dashed var(--line);
+    padding:5px 10px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .chip:hover{border-color:var(--gold);color:var(--gold)}
+
+  .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+
+  #resultArea{margin-top:20px}
+
+  .result-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:24px;
+    animation:pop .35s cubic-bezier(.2,.9,.25,1.2);
+    position:relative;
+    overflow:hidden;
+  }
+  @keyframes pop{
+    from{opacity:0;transform:translateY(10px) scale(.98)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+  }
+  .r-name{font-family:'Cairo',sans-serif;font-weight:700;font-size:19px;margin-bottom:4px}
+  .r-id{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:13px;margin-bottom:18px}
+  .r-grid{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .r-degree{
+    font-family:'JetBrains Mono',monospace;
+    font-size:26px;
+    font-weight:700;
+  }
+  .r-degree small{font-family:'Tajawal',sans-serif;font-size:12px;color:var(--muted);display:block;font-weight:400;margin-top:2px}
+
+  .stamp{
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:13px;
+    padding:8px 16px;
+    border-radius:8px;
+    border:2px solid currentColor;
+    transform:rotate(-4deg);
+    display:inline-block;
+    letter-spacing:.02em;
+    margin-inline-start:auto;
+  }
+  .stamp.pass{color:var(--pass);background:var(--pass-bg)}
+  .stamp.second{color:var(--second);background:var(--second-bg)}
+  .stamp.fail{color:var(--fail);background:var(--fail-bg)}
+  .stamp.absent{color:var(--absent);background:var(--absent-bg)}
+
+  .name-results{display:flex;flex-direction:column;gap:10px}
+  .name-row{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .name-row:hover{border-color:var(--gold)}
+  .name-row .nm{font-family:'Cairo',sans-serif;font-weight:700;font-size:14px}
+  .name-row .id-small{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:12px}
+
+  .empty, .not-found{
+    text-align:center;
+    color:var(--muted);
+    padding:26px 10px;
+    font-size:14px;
+    line-height:1.8;
+  }
+  .not-found b{color:var(--fail)}
+
+  footer{
+    margin-top:36px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    line-height:2;
+  }
+  footer code{
+    font-family:'JetBrains Mono',monospace;
+    background:var(--panel);
+    padding:2px 7px;
+    border-radius:6px;
+    border:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">النسخة الكاملة — متوصلة بالسيرفر</div>
+    <h1>مش هتدوّر... <span>هتوصل.</span></h1>
+    <p class="sub">
+      بدل ما تفتح ملف فيه <b>٩١٩,٣٩٦</b> اسم وتلف فيه، اكتب رقم الجلوس وخده على طول.
+    </p>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="id">بالرقم</div>
+    <div class="tab" data-tab="name">بالاسم</div>
+  </div>
+
+  <div class="search-card">
+    <div class="search-row" id="idRow">
+      <input type="text" id="idInput" placeholder="رقم الجلوس... مثلا 2001970" inputmode="numeric" maxlength="10">
+      <button id="searchBtn">دور</button>
+    </div>
+    <div class="search-row" id="nameRow" style="display:none">
+      <input type="text" id="nameInput" placeholder="اكتب جزء من الاسم...">
+      <button id="searchBtnName">دور</button>
+    </div>
+    <div class="hint">النسخة دي متوصلة بالسيرفر (Express) وبتدور في الـ ٩١٩,٣٩٦ سجل كاملين، مباشرة من data/results_index.json.</div>
+  </div>
+
+  <div id="resultArea"></div>
+
+  <footer>
+    مبني بـ <code>fetch</code> + خريطة (<code>object</code>) للبحث الفوري — بدل ما نلف على المصفوفة كل مرة.
+  </footer>
+</div>
+
+<script>
+function statusClass(desc){
+  if(!desc) return 'absent';
+  if(desc.includes('ناجح')) return 'pass';
+  if(desc.includes('ثان')) return 'second';
+  if(desc.includes('غياب')) return 'absent';
+  if(desc.includes('راسب')) return 'fail';
+  return 'absent';
+}
+function fmtDegree(d){
+  if(d === null || d === undefined) return '—';
+  return d.toString();
+}
+function renderResult(id, rec){
+  const {name, total_degree, student_case_desc} = rec;
+  const cls = statusClass(student_case_desc);
+  document.getElementById('resultArea').innerHTML = `
+    <div class="result-card">
+      <div class="r-name">${name}</div>
+      <div class="r-id">رقم الجلوس: ${id}</div>
+      <div class="r-grid">
+        <div class="r-degree">${fmtDegree(total_degree)}<small>مجموع الدرجات</small></div>
+        <div class="stamp ${cls}">${student_case_desc || 'غير محدد'}</div>
+      </div>
+    </div>`;
+}
+function renderNotFound(id){
+  document.getElementById('resultArea').innerHTML = `
+    <div class="result-card not-found">
+      رقم الجلوس <b>${id}</b> مش موجود.
+    </div>`;
+}
+function renderNameResults(list, q){
+  if(list.length === 0){
+    document.getElementById('resultArea').innerHTML = `
+      <div class="result-card empty">مفيش نتايج لـ "<b>${q}</b>".</div>`;
+    return;
+  }
+  const rows = list.map(rec => {
+    return `<div class="name-row" onclick="document.getElementById('idInput').value='${rec.seating_no}'; document.querySelector('[data-tab=id]').click(); doIdSearch();">
+      <div>
+        <div class="nm">${rec.name}</div>
+        <div class="id-small">${rec.seating_no}</div>
+      </div>
+      <div class="stamp ${statusClass(rec.student_case_desc)}" style="font-size:11px;padding:5px 10px">${rec.student_case_desc || '—'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('resultArea').innerHTML = `<div class="name-results">${rows}</div>`;
+}
+
+async function doIdSearch(){
+  const id = document.getElementById('idInput').value.trim();
+  if(!id){ document.getElementById('resultArea').innerHTML=''; return; }
+  document.getElementById('resultArea').innerHTML = '<div class="result-card empty">بيدوّر...</div>';
+  const res = await fetch(`/api/result/${encodeURIComponent(id)}`);
+  const data = await res.json();
+  if(data.found) renderResult(id, data);
+  else renderNotFound(id);
+}
+async function doNameSearch(){
+  const q = document.getElementById('nameInput').value.trim();
+  if(q.length < 3){
+    document.getElementById('resultArea').innerHTML = '<div class="result-card empty">اكتب 3 أحرف على الأقل.</div>';
+    return;
+  }
+  document.getElementById('resultArea').innerHTML = '<div class="result-card empty">بيدوّر...</div>';
+  const res = await fetch(`/api/search?name=${encodeURIComponent(q)}`);
+  const data = await res.json();
+  renderNameResults(data.matches || [], q);
+}
+
+document.getElementById('searchBtn').addEventListener('click', doIdSearch);
+document.getElementById('idInput').addEventListener('keydown', e => { if(e.key==='Enter') doIdSearch(); });
+document.getElementById('searchBtnName').addEventListener('click', doNameSearch);
+document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key==='Enter') doNameSearch(); });
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const isId = tab.dataset.tab === 'id';
+    document.getElementById('idRow').style.display = isId ? 'flex':'none';
+    document.getElementById('nameRow').style.display = isId ? 'none':'flex';
+    document.getElementById('resultArea').innerHTML = '';
+  });
+});
+</script>
+</body>
+</html>
