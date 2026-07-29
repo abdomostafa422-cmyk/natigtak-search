@@ -3,354 +3,361 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دور على نتيجتك — ديمو</title>
+<title>نتيجة الثانوية العامة — دور على نتيجتك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0E1420;
-    --panel:#161D2C;
-    --panel-2:#1D2637;
-    --line:#2A3448;
-    --gold:#C9A15C;
-    --gold-soft:#8A733E;
-    --text:#EDEBE3;
-    --muted:#8B93A7;
-    --pass:#4C9A6A;
-    --pass-bg:#16241C;
-    --second:#D9A441;
-    --second-bg:#26200F;
-    --fail:#D2665F;
-    --fail-bg:#2A1817;
-    --absent:#7A8296;
-    --absent-bg:#1C2130;
+    --bg:#F8F6FC;
+    --surface:#FFFFFF;
+    --surface-2:#FBFAFE;
+    --border:#E9E4F5;
+    --text:#211C34;
+    --text-muted:#6E6789;
+    --text-faint:#A79FC2;
+    --purple:#7C5CFC;
+    --purple-strong:#5B3FD9;
+    --pink:#E84393;
+    --gradient:linear-gradient(135deg,#7C5CFC 0%,#E84393 100%);
+    --pass:#15803D;
+    --pass-bg:#E9FBF1;
+    --pass-border:#BCEBD1;
+    --fail:#C81E4E;
+    --fail-bg:#FDECF1;
+    --fail-border:#F4C2D6;
+    --shadow:0 10px 30px -14px rgba(92,60,190,.22);
+    --radius:18px;
+  }
+  [data-theme="dark"]{
+    --bg:#141021;
+    --surface:#1D1832;
+    --surface-2:#241D3C;
+    --border:#332B4E;
+    --text:#F2EFFA;
+    --text-muted:#AEA5CC;
+    --text-faint:#6E6489;
+    --purple:#9E82FF;
+    --purple-strong:#7C5CFC;
+    --pink:#F472B6;
+    --gradient:linear-gradient(135deg,#9E82FF 0%,#F472B6 100%);
+    --pass:#4ADE80;
+    --pass-bg:rgba(74,222,128,.12);
+    --pass-border:rgba(74,222,128,.28);
+    --fail:#FB7185;
+    --fail-bg:rgba(251,113,133,.12);
+    --fail-border:rgba(251,113,133,.28);
+    --shadow:0 10px 30px -14px rgba(0,0,0,.6);
   }
   *{box-sizing:border-box}
   body{
     margin:0;
-    background:
-      radial-gradient(1200px 500px at 50% -10%, #1A2338 0%, var(--ink) 55%),
-      var(--ink);
+    background:var(--bg);
     color:var(--text);
-    font-family:'Tajawal', sans-serif;
+    font-family:'Alexandria',sans-serif;
     min-height:100vh;
-    padding:0 20px 60px;
+    transition:background .25s ease,color .25s ease;
   }
-  .wrap{max-width:640px;margin:0 auto}
-  header{
-    padding:44px 0 28px;
-    text-align:center;
+  .page{max-width:640px;margin:0 auto;padding:0 20px 60px}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 0;
   }
-  .kicker{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    letter-spacing:.12em;
-    color:var(--gold);
-    text-transform:uppercase;
-    border:1px solid var(--gold-soft);
-    display:inline-block;
-    padding:5px 12px;
-    border-radius:999px;
-    margin-bottom:18px;
+  .icon-btn{
+    width:40px;height:40px;border-radius:12px;
+    border:1px solid var(--border);background:var(--surface);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:var(--text-muted);
+    transition:border-color .2s,color .2s,transform .1s;
   }
-  h1{
-    font-family:'Cairo', sans-serif;
-    font-weight:800;
-    font-size:32px;
-    line-height:1.35;
-    margin:0 0 10px;
+  .icon-btn:hover{border-color:var(--purple);color:var(--purple)}
+  .icon-btn:active{transform:scale(.94)}
+  .icon-btn svg{width:20px;height:20px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-text{font-weight:700;font-size:17px}
+  .brand-icon{
+    width:36px;height:36px;border-radius:10px;background:var(--gradient);
+    display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;
   }
-  h1 span{color:var(--gold)}
-  .sub{
-    color:var(--muted);
-    font-size:15px;
-    line-height:1.9;
-    max-width:480px;
-    margin:0 auto;
-  }
-  .sub b{color:var(--text)}
+  .brand-icon svg{width:19px;height:19px}
 
-  .tabs{
-    display:flex;
-    gap:8px;
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:5px;
-    margin:28px 0 16px;
+  .hero{text-align:center;padding:18px 0 30px}
+  .hero h1{
+    font-size:30px;font-weight:800;margin:0 0 10px;
+    background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .tab{
-    flex:1;
-    text-align:center;
-    padding:10px 0;
-    border-radius:10px;
-    font-family:'Cairo',sans-serif;
-    font-weight:700;
-    font-size:14px;
-    color:var(--muted);
-    cursor:pointer;
-    transition:.15s;
-    user-select:none;
-  }
-  .tab.active{background:var(--gold);color:#20180A}
+  .hero .sub{margin:0;color:var(--text-muted);font-size:15px;font-weight:400;line-height:1.7}
 
-  .search-card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:22px;
-  }
+  .search-card{margin-bottom:26px}
   .search-row{display:flex;gap:10px}
-  input[type=text]{
-    flex:1;
-    background:var(--panel-2);
-    border:1.5px solid var(--line);
-    color:var(--text);
-    border-radius:12px;
-    padding:14px 16px;
-    font-size:18px;
-    font-family:'JetBrains Mono', monospace;
-    outline:none;
-    transition:.15s;
+  .input-wrap{
+    flex:1;position:relative;display:flex;align-items:center;
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:0 14px;box-shadow:var(--shadow);
   }
-  input[type=text]:focus{border-color:var(--gold)}
-  input#nameInput{font-family:'Tajawal',sans-serif;font-size:16px}
-  button#searchBtn{
-    background:var(--gold);
-    color:#20180A;
-    border:none;
-    border-radius:12px;
-    padding:0 22px;
-    font-family:'Cairo',sans-serif;
-    font-weight:800;
-    font-size:15px;
-    cursor:pointer;
-    transition:.15s;
+  .input-wrap svg{width:18px;height:18px;color:var(--text-faint);flex-shrink:0}
+  .input-wrap input{
+    flex:1;border:none;background:transparent;outline:none;
+    font-family:'Alexandria',sans-serif;font-size:15px;color:var(--text);
+    padding:15px 10px;min-width:0;
   }
-  button#searchBtn:hover{filter:brightness(1.08)}
-  button#searchBtn:active{transform:scale(.97)}
-
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .chip{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--muted);
-    border:1px dashed var(--line);
-    padding:5px 10px;
-    border-radius:999px;
-    cursor:pointer;
-    transition:.15s;
+  .input-wrap input::placeholder{color:var(--text-faint)}
+  .btn-gradient{
+    display:flex;align-items:center;gap:8px;justify-content:center;
+    background:var(--gradient);color:#fff;border:none;border-radius:14px;
+    padding:0 22px;font-family:'Alexandria',sans-serif;font-weight:600;font-size:15px;
+    cursor:pointer;box-shadow:var(--shadow);transition:transform .1s,opacity .2s;
+    white-space:nowrap;
   }
-  .chip:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-gradient:hover{opacity:.92}
+  .btn-gradient:active{transform:scale(.97)}
+  .btn-gradient svg{width:17px;height:17px}
 
-  .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
-
-  #resultArea{margin-top:20px}
+  .error-text{
+    margin:12px 2px 0;color:var(--fail);font-size:13px;font-weight:500;
+  }
 
   .result-card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:24px;
-    animation:pop .35s cubic-bezier(.2,.9,.25,1.2);
-    position:relative;
-    overflow:hidden;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);margin-bottom:26px;
+    animation:fadeIn .3s ease;
   }
-  @keyframes pop{
-    from{opacity:0;transform:translateY(10px) scale(.98)}
-    to{opacity:1;transform:translateY(0) scale(1)}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .result-status{
+    display:flex;align-items:center;gap:8px;padding:14px 20px;font-weight:700;font-size:14px;color:#fff;
   }
-  .r-name{font-family:'Cairo',sans-serif;font-weight:700;font-size:19px;margin-bottom:4px}
-  .r-id{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:13px;margin-bottom:18px}
-  .r-grid{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .r-degree{
-    font-family:'JetBrains Mono',monospace;
-    font-size:26px;
-    font-weight:700;
-  }
-  .r-degree small{font-family:'Tajawal',sans-serif;font-size:12px;color:var(--muted);display:block;font-weight:400;margin-top:2px}
+  .result-status.pass{background:linear-gradient(135deg,#22C55E,#15803D)}
+  .result-status.fail{background:linear-gradient(135deg,#F43F5E,#C81E4E)}
+  .result-status svg{width:18px;height:18px}
+  .result-body{padding:22px 20px}
+  .result-name{font-size:18px;font-weight:700;margin:0 0 4px}
+  .result-seat{font-size:13px;color:var(--text-muted);margin:0 0 18px;font-family:monospace}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .metric{background:var(--surface-2);border-radius:12px;padding:14px}
+  .metric .label{font-size:12px;color:var(--text-muted);margin:0 0 6px}
+  .metric .value{font-size:20px;font-weight:700;margin:0}
+  .metric.wide{grid-column:1 / -1}
 
-  .stamp{
-    font-family:'Cairo',sans-serif;
-    font-weight:800;
-    font-size:13px;
-    padding:8px 16px;
-    border-radius:8px;
-    border:2px solid currentColor;
-    transform:rotate(-4deg);
-    display:inline-block;
-    letter-spacing:.02em;
-    margin-inline-start:auto;
+  .list-area{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+  .list-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:14px 16px;cursor:pointer;transition:border-color .15s;text-align:right;
+    width:100%;font-family:'Alexandria',sans-serif;
   }
-  .stamp.pass{color:var(--pass);background:var(--pass-bg)}
-  .stamp.second{color:var(--second);background:var(--second-bg)}
-  .stamp.fail{color:var(--fail);background:var(--fail-bg)}
-  .stamp.absent{color:var(--absent);background:var(--absent-bg)}
+  .list-item:hover{border-color:var(--purple)}
+  .list-item .li-name{font-weight:600;font-size:14px;margin:0 0 3px;color:var(--text)}
+  .list-item .li-seat{font-size:12px;color:var(--text-muted);font-family:monospace;margin:0}
+  .li-badge{
+    font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;flex-shrink:0;
+  }
+  .li-badge.pass{background:var(--pass-bg);color:var(--pass);border:1px solid var(--pass-border)}
+  .li-badge.fail{background:var(--fail-bg);color:var(--fail);border:1px solid var(--fail-border)}
+  .list-empty{text-align:center;color:var(--text-muted);font-size:14px;padding:30px 0}
 
-  .name-results{display:flex;flex-direction:column;gap:10px}
-  .name-row{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:14px 16px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    cursor:pointer;
-    transition:.15s;
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:36px}
+  .stat-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:16px 10px;text-align:center;
   }
-  .name-row:hover{border-color:var(--gold)}
-  .name-row .nm{font-family:'Cairo',sans-serif;font-weight:700;font-size:14px}
-  .name-row .id-small{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:12px}
+  .stat-card .num{font-size:20px;font-weight:800;margin:0 0 4px}
+  .stat-card .num.grad{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat-card .lbl{font-size:11.5px;color:var(--text-muted);margin:0;line-height:1.4}
 
-  .empty, .not-found{
-    text-align:center;
-    color:var(--muted);
-    padding:26px 10px;
-    font-size:14px;
-    line-height:1.8;
+  .footer{text-align:center;padding-top:8px;border-top:1px solid var(--border)}
+  .dev-credit{font-size:13px;color:var(--text-muted);margin:0 0 12px}
+  .dev-credit strong{color:var(--text);font-weight:600}
+  .fb-link{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--border);border-radius:999px;
+    padding:8px 16px;font-size:13px;font-weight:600;color:var(--text);
+    text-decoration:none;transition:border-color .15s,color .15s;
   }
-  .not-found b{color:var(--fail)}
+  .fb-link:hover{border-color:#1877F2;color:#1877F2}
+  .fb-link svg{width:15px;height:15px}
 
-  footer{
-    margin-top:36px;
-    text-align:center;
-    color:var(--muted);
-    font-size:12px;
-    line-height:2;
-  }
-  footer code{
-    font-family:'JetBrains Mono',monospace;
-    background:var(--panel);
-    padding:2px 7px;
-    border-radius:6px;
-    border:1px solid var(--line);
+  @media (max-width:420px){
+    .hero h1{font-size:25px}
+    .result-grid{grid-template-columns:1fr}
+    .stats-grid{gap:8px}
+    .stat-card{padding:12px 6px}
+    .stat-card .num{font-size:17px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 
-  <header>
-    <div class="kicker">النسخة الكاملة — متوصلة بالسيرفر</div>
-    <h1>مش هتدوّر... <span>هتوصل.</span></h1>
-    <p class="sub">
-      بدل ما تفتح ملف فيه <b>٩١٩,٣٩٦</b> اسم وتلف فيه، اكتب رقم الجلوس وخده على طول.
-    </p>
+  <header class="topbar">
+    <button id="themeToggle" class="icon-btn" aria-label="تبديل الوضع الليلي والنهاري" type="button"></button>
+    <div class="brand">
+      <span class="brand-text">نتيجتك</span>
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+      </span>
+    </div>
   </header>
 
-  <div class="tabs">
-    <div class="tab active" data-tab="id">بالرقم</div>
-    <div class="tab" data-tab="name">بالاسم</div>
-  </div>
+  <main>
+    <section class="hero">
+      <h1>نتيجة الثانوية العامة</h1>
+      <p class="sub">أدخل رقم الجلوس أو الاسم للبحث عن نتيجتك</p>
+    </section>
 
-  <div class="search-card">
-    <div class="search-row" id="idRow">
-      <input type="text" id="idInput" placeholder="رقم الجلوس... مثلا 2001970" inputmode="numeric" maxlength="10">
-      <button id="searchBtn">دور</button>
-    </div>
-    <div class="search-row" id="nameRow" style="display:none">
-      <input type="text" id="nameInput" placeholder="اكتب جزء من الاسم...">
-      <button id="searchBtnName">دور</button>
-    </div>
-    <div class="hint">النسخة دي متوصلة بالسيرفر (Express) وبتدور في الـ ٩١٩,٣٩٦ سجل كاملين، مباشرة من data/results_index.json.</div>
-  </div>
+    <section class="search-card">
+      <form id="searchForm" class="search-row">
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="text" autocomplete="off" aria-label="رقم الجلوس أو الاسم">
+        </div>
+        <button type="submit" class="btn-gradient">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>بحث</span>
+        </button>
+      </form>
+      <p id="searchError" class="error-text" hidden></p>
+    </section>
 
-  <div id="resultArea"></div>
+    <section id="resultArea" aria-live="polite"></section>
+    <section id="listArea" class="list-area" hidden></section>
 
-  <footer>
-    مبني بـ <code>fetch</code> + خريطة (<code>object</code>) للبحث الفوري — بدل ما نلف على المصفوفة كل مرة.
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card"><p class="num grad" id="statPassRate">—</p><p class="lbl">نسبة النجاح</p></div>
+      <div class="stat-card"><p class="num" id="statPassCount">—</p><p class="lbl">عدد الناجحين</p></div>
+      <div class="stat-card"><p class="num" id="statFailRate">—</p><p class="lbl">نسبة الساقطين</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="dev-credit">تم التطوير بواسطة <strong>Abdulrahman Hamed</strong></p>
+    <a class="fb-link" href="https://web.facebook.com/abdo.hkm.2025/?locale=ar_AR" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+      <span>فيسبوك</span>
+    </a>
   </footer>
+
 </div>
 
 <script>
-function statusClass(desc){
-  if(!desc) return 'absent';
-  if(desc.includes('ناجح')) return 'pass';
-  if(desc.includes('ثان')) return 'second';
-  if(desc.includes('غياب')) return 'absent';
-  if(desc.includes('راسب')) return 'fail';
-  return 'absent';
-}
-function fmtDegree(d){
-  if(d === null || d === undefined) return '—';
-  return d.toString();
-}
-function renderResult(id, rec){
-  const {name, total_degree, student_case_desc} = rec;
-  const cls = statusClass(student_case_desc);
-  document.getElementById('resultArea').innerHTML = `
-    <div class="result-card">
-      <div class="r-name">${name}</div>
-      <div class="r-id">رقم الجلوس: ${id}</div>
-      <div class="r-grid">
-        <div class="r-degree">${fmtDegree(total_degree)}<small>مجموع الدرجات</small></div>
-        <div class="stamp ${cls}">${student_case_desc || 'غير محدد'}</div>
-      </div>
-    </div>`;
-}
-function renderNotFound(id){
-  document.getElementById('resultArea').innerHTML = `
-    <div class="result-card not-found">
-      رقم الجلوس <b>${id}</b> مش موجود.
-    </div>`;
-}
-function renderNameResults(list, q){
-  if(list.length === 0){
-    document.getElementById('resultArea').innerHTML = `
-      <div class="result-card empty">مفيش نتايج لـ "<b>${q}</b>".</div>`;
-    return;
+(function(){
+  // ---------- الوضع الليلي/النهاري ----------
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';
+
+  function applyTheme(mode){
+    if(mode === 'dark'){ root.setAttribute('data-theme','dark'); themeBtn.innerHTML = sunIcon; }
+    else { root.removeAttribute('data-theme'); themeBtn.innerHTML = moonIcon; }
   }
-  const rows = list.map(rec => {
-    return `<div class="name-row" onclick="document.getElementById('idInput').value='${rec.seating_no}'; document.querySelector('[data-tab=id]').click(); doIdSearch();">
-      <div>
-        <div class="nm">${rec.name}</div>
-        <div class="id-small">${rec.seating_no}</div>
-      </div>
-      <div class="stamp ${statusClass(rec.student_case_desc)}" style="font-size:11px;padding:5px 10px">${rec.student_case_desc || '—'}</div>
-    </div>`;
-  }).join('');
-  document.getElementById('resultArea').innerHTML = `<div class="name-results">${rows}</div>`;
-}
+  var saved = localStorage.getItem('natigtak-theme');
+  var initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(initial);
 
-async function doIdSearch(){
-  const id = document.getElementById('idInput').value.trim();
-  if(!id){ document.getElementById('resultArea').innerHTML=''; return; }
-  document.getElementById('resultArea').innerHTML = '<div class="result-card empty">بيدوّر...</div>';
-  const res = await fetch(`/api/result/${encodeURIComponent(id)}`);
-  const data = await res.json();
-  if(data.found) renderResult(id, data);
-  else renderNotFound(id);
-}
-async function doNameSearch(){
-  const q = document.getElementById('nameInput').value.trim();
-  if(q.length < 3){
-    document.getElementById('resultArea').innerHTML = '<div class="result-card empty">اكتب 3 أحرف على الأقل.</div>';
-    return;
-  }
-  document.getElementById('resultArea').innerHTML = '<div class="result-card empty">بيدوّر...</div>';
-  const res = await fetch(`/api/search?name=${encodeURIComponent(q)}`);
-  const data = await res.json();
-  renderNameResults(data.matches || [], q);
-}
-
-document.getElementById('searchBtn').addEventListener('click', doIdSearch);
-document.getElementById('idInput').addEventListener('keydown', e => { if(e.key==='Enter') doIdSearch(); });
-document.getElementById('searchBtnName').addEventListener('click', doNameSearch);
-document.getElementById('nameInput').addEventListener('keydown', e => { if(e.key==='Enter') doNameSearch(); });
-
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-    tab.classList.add('active');
-    const isId = tab.dataset.tab === 'id';
-    document.getElementById('idRow').style.display = isId ? 'flex':'none';
-    document.getElementById('nameRow').style.display = isId ? 'none':'flex';
-    document.getElementById('resultArea').innerHTML = '';
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('natigtak-theme', next);
   });
-});
+
+  // ---------- البحث ----------
+  var form = document.getElementById('searchForm');
+  var input = document.getElementById('searchInput');
+  var errorEl = document.getElementById('searchError');
+  var resultArea = document.getElementById('resultArea');
+  var listArea = document.getElementById('listArea');
+
+  function showError(msg){
+    errorEl.textContent = msg;
+    errorEl.hidden = false;
+  }
+  function clearAll(){
+    errorEl.hidden = true;
+    resultArea.innerHTML = '';
+    listArea.hidden = true;
+    listArea.innerHTML = '';
+  }
+  function isPass(desc){ return desc === 'ناجح دور أول'; }
+
+  function renderResultCard(data){
+    var pass = isPass(data.student_case_desc);
+    var statusIcon = pass
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>';
+    var pct = (data.percentage === null || data.percentage === undefined) ? '—' : data.percentage + '%';
+    resultArea.innerHTML =
+      '<div class="result-card">' +
+        '<div class="result-status ' + (pass ? 'pass' : 'fail') + '">' + statusIcon + '<span>' + data.student_case_desc + '</span></div>' +
+        '<div class="result-body">' +
+          '<p class="result-name">' + data.name + '</p>' +
+          '<p class="result-seat">رقم الجلوس: ' + data.seating_no + '</p>' +
+          '<div class="result-grid">' +
+            '<div class="metric"><p class="label">المجموع من 320</p><p class="value">' + data.total_degree + '</p></div>' +
+            '<div class="metric"><p class="label">النسبة المئوية</p><p class="value">' + pct + '</p></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderList(matches){
+    if(matches.length === 0){
+      listArea.innerHTML = '<p class="list-empty">مفيش نتايج مطابقة للاسم ده</p>';
+      listArea.hidden = false;
+      return;
+    }
+    listArea.innerHTML = matches.map(function(m){
+      var pass = isPass(m.student_case_desc);
+      return '<button type="button" class="list-item" data-seat="' + m.seating_no + '">' +
+        '<span><p class="li-name">' + m.name + '</p><p class="li-seat">رقم الجلوس: ' + m.seating_no + '</p></span>' +
+        '<span class="li-badge ' + (pass ? 'pass' : 'fail') + '">' + m.student_case_desc + '</span>' +
+      '</button>';
+    }).join('');
+    listArea.hidden = false;
+
+    listArea.querySelectorAll('.list-item').forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        listArea.hidden = true;
+        var m = matches[i];
+        renderResultCard({ seating_no: m.seating_no, name: m.name, total_degree: m.total_degree, student_case_desc: m.student_case_desc, percentage: m.percentage });
+      });
+    });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearAll();
+    var q = input.value.trim();
+    if(!q){ showError('اكتب رقم الجلوس أو الاسم أولاً'); return; }
+
+    var isSeatingNo = /^\d+$/.test(q);
+
+    if(isSeatingNo){
+      fetch('/api/result/' + encodeURIComponent(q))
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          if(!data.found){ showError(data.message || 'رقم الجلوس غير موجود'); return; }
+          renderResultCard(data);
+        })
+        .catch(function(){ showError('حصل خطأ في الاتصال بالسيرفر، حاول تاني'); });
+    } else {
+      if(q.length < 3){ showError('اكتب 3 أحرف على الأقل للبحث بالاسم'); return; }
+      fetch('/api/search?name=' + encodeURIComponent(q))
+        .then(function(r){ return r.json(); })
+        .then(function(data){ renderList(data.matches || []); })
+        .catch(function(){ showError('حصل خطأ في الاتصال بالسيرفر، حاول تاني'); });
+    }
+  });
+
+  // ---------- الإحصائيات العامة ----------
+  fetch('/api/stats')
+    .then(function(r){ return r.json(); })
+    .then(function(s){
+      document.getElementById('statPassRate').textContent = (s.passRate != null ? s.passRate : '—') + '%';
+      document.getElementById('statPassCount').textContent = (s.passed != null ? s.passed : 0).toLocaleString();
+      document.getElementById('statFailRate').textContent = (s.failRate != null ? s.failRate : '—') + '%';
+    })
+    .catch(function(){ /* لو فشلت، خلي الكروت زي ما هي بـ — */ });
+})();
 </script>
 </body>
 </html>

@@ -23,9 +23,38 @@ const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(process.cwd(), "data", "results_index.json");
 const FALLBACK_FILE = path.join(process.cwd(), "data", "sample_index.json");
 
+const TOTAL_DEGREE_MAX = 320; // المجموع الكلي من 320 — بيتحسب عليه النسبة المئوية لكل طالب
+
 // 1) تحميل البيانات مرة واحدة عند بدء تشغيل السيرفر (مش في كل request)
 let resultsIndex = {};
 let namesLower = null; // نبنيها lazily أول ما حد يدور بالاسم
+let stats = { total: 0, passed: 0, passRate: 0, failRate: 0 };
+
+function computeStats() {
+  let total = 0;
+  let passed = 0;
+  for (const record of Object.values(resultsIndex)) {
+    total++;
+    if (record[2] === "ناجح دور أول") passed++;
+  }
+  const passRate = total ? (passed / total) * 100 : 0;
+  stats = {
+    total,
+    passed,
+    failed: total - passed,
+    passRate: Number(passRate.toFixed(2)),
+    failRate: Number((100 - passRate).toFixed(2)),
+  };
+  console.log(`الإحصائيات: ${stats.passed.toLocaleString()} ناجح من ${stats.total.toLocaleString()} (${stats.passRate}%)`);
+}
+
+function withPercentage(record) {
+  const [name, total_degree, student_case_desc] = record;
+  const percentage = typeof total_degree === "number"
+    ? Number(((total_degree / TOTAL_DEGREE_MAX) * 100).toFixed(2))
+    : null;
+  return { name, total_degree, student_case_desc, percentage };
+}
 
 function loadData() {
   const file = fs.existsSync(DATA_FILE) ? DATA_FILE : FALLBACK_FILE;
@@ -33,6 +62,7 @@ function loadData() {
   const raw = fs.readFileSync(file, "utf-8");
   resultsIndex = JSON.parse(raw);
   console.log(`تم تحميل ${Object.keys(resultsIndex).length.toLocaleString()} سجل في الميموري.`);
+  computeStats();
 }
 loadData();
 
@@ -51,10 +81,15 @@ app.get("/api/result/:seatingNo", (req, res) => {
     return res.status(404).json({ found: false, message: "رقم الجلوس غير موجود" });
   }
 
-  const [name, total_degree, student_case_desc] = record;
   // البيانات دي ثابتة بعد إعلان النتيجة، فمعنى نخلي المتصفح/الـ CDN يكاشها
   res.set("Cache-Control", "public, max-age=3600");
-  res.json({ found: true, seating_no: id, name, total_degree, student_case_desc });
+  res.json({ found: true, seating_no: id, ...withPercentage(record) });
+});
+
+// 2.1) إحصائيات عامة — بتتحسب مرة واحدة وقت التحميل، مش في كل request
+app.get("/api/stats", (req, res) => {
+  res.set("Cache-Control", "public, max-age=3600");
+  res.json(stats);
 });
 
 // 3) endpoint البحث بالاسم -> هنا لازم نمسح (scan)، عشان كده بنحدد نتايج قليلة
@@ -70,7 +105,7 @@ app.get("/api/search", (req, res) => {
   for (const [id, record] of Object.entries(resultsIndex)) {
     const [name] = record;
     if (name && name.toLowerCase().includes(needle)) {
-      matches.push({ seating_no: id, name, total_degree: record[1], student_case_desc: record[2] });
+      matches.push({ seating_no: id, ...withPercentage(record) });
       if (matches.length >= 20) break; // وقفنا بدري، مش محتاجين نكمل نمسح كل الملف
     }
   }
